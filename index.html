@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Fatih Sultan Mehmet AR</title>
+
+  <script type="module"
+    src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 100vh;
+      display: block;
+    }
+
+    .center-btn, .ar-btn {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+      padding: 20px 36px;
+      border: none;
+      border-radius: 12px;
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    .center-btn {
+      top: 20px;
+      background: #1a1a1a;
+      color: white;
+    }
+
+    .ar-btn {
+      bottom: 20px;
+      background: #000000;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<model-viewer
+    id="viewer"
+    src="fatih.glb"
+    ar
+    ar-modes="scene-viewer quick-look"
+    ar-placement="floor"
+    ar-scale="auto"
+    camera-controls
+    auto-rotate
+    field-of-view="30deg"
+    touch-action="pan-y">
+</model-viewer>
+
+<button class="center-btn" id="centerBtn">🎯 Karakteri Ortala</button>
+<button class="ar-btn" id="arBtn">📷 Kamerada Gör (AR)</button>
+
+<script>
+  const viewer = document.getElementById('viewer');
+  const centerBtn = document.getElementById('centerBtn');
+  const arBtn = document.getElementById('arBtn');
+
+  // MODELİN TAM ORTALANMASI FONKSİYONU
+  function centerModel() {
+    // Kamera ayarları
+    viewer.cameraOrbit = '0deg 90deg 2.5m';   // 0° yatay, 90° yukarı, 2.5m uzaklık
+    viewer.cameraTarget = '0m 1.5m 0m';       // X,Y,Z koordinatı
+    viewer.fieldOfView = '30deg';
+    
+    // Pivot hatalarını düzeltmek için model scale veya pozisyon gerekiyorsa
+    // viewer.scale = '1 1 1'; // opsiyonel
+  }
+
+  // Sayfa açılır açılmaz
+  viewer.addEventListener('load', () => {
+    centerModel();
+  });
+
+  // Ortala butonu
+  centerBtn.addEventListener('click', () => {
+    centerModel();
+  });
+
+  // AR butonu
+  arBtn.addEventListener('click', () => {
+    viewer.activateAR();
+  });
+</script>
+
+</body>
+</html>
